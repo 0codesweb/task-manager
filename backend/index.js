@@ -20,7 +20,7 @@ app.use("/api/v1", taskRouter);
 app.use("/api/v1/users", userRouter);
 
 const publicDir = path.resolve("public");
-app.use(express.static(publicDir));
+app.use(e.static(publicDir));
 app.get("*", (req, res) => {
   res.sendFile(path.join(publicDir, "index.html"));
 });
