@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 10000;
 app.use(e.json());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "https://bucketlist-osim.onrender.com",
   }),
 );
 app.use("/api/v1", taskRouter);
