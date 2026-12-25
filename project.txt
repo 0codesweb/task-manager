@@ -1,0 +1,7 @@
+Task Manager with Filters (Beginner)
+
+    Focus: Basic CRUD, React state, Express routes, and MongoDB schemas.
+
+    Build: Create, edit, delete, and filter tasks by status or priority.
+
+UI - Name, desc, completed, priority, due date, category.
