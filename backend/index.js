@@ -21,7 +21,7 @@ app.use("/api/v1/users", userRouter);
 
 const publicDir = path.resolve("public");
 app.use(e.static(publicDir));
-app.get("*", (req, res) => {
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(publicDir, "index.html"));
 });
 
