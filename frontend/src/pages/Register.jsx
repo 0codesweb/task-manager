@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 
-const Register = () => {
+const Register = ({ onAuthSuccess }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,7 +16,11 @@ const Register = () => {
     try {
       const res = await api.post("/users/register", { name, email, password });
       if (res.data?.token) {
-        localStorage.setItem("token", res.data.token);
+        if (onAuthSuccess) {
+          onAuthSuccess(res.data.token);
+        } else {
+          localStorage.setItem("token", res.data.token);
+        }
       }
       navigate("/");
     } catch (err) {
