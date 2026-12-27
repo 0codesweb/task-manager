@@ -1,19 +1,18 @@
 import React, { useState, useEffect } from "react";
 import api from "../api/axios";
 
-const TaskManager = ({ onLogout }) => {
+const TaskManager = () => {
   const [tasks, setTasks] = useState([]);
 
-  const fetchTasks = async () => {
-    try {
-      const res = await api.get("/tasks");
-      setTasks(res.data.tasks || res.data || []);
-    } catch (err) {
-      console.error("Failed to fetch tasks:", err);
-    }
-  };
-
   useEffect(() => {
+    const fetchTasks = async () => {
+      try {
+        const res = await api.get("/tasks");
+        setTasks(res.data.tasks || res.data || []);
+      } catch (err) {
+        console.error("Failed to fetch tasks:", err);
+      }
+    };
     fetchTasks();
   }, []);
 
@@ -30,13 +29,8 @@ const TaskManager = ({ onLogout }) => {
 
     try {
       const res = await api.post("/task", newTask);
-      const created = res.data.task || res.data.data || res.data;
-
-      if (created && created._id && created.name) {
-        setTasks((prev) => [created, ...prev]);
-      } else {
-        await fetchTasks();
-      }
+      const created = res.data.task || res.data;
+      setTasks((prev) => [created, ...prev]);
       e.target.reset();
     } catch (err) {
       console.error("Failed to create task:", err);
@@ -58,7 +52,10 @@ const TaskManager = ({ onLogout }) => {
         <h1 className="text-2xl font-bold text-purple-600">Task Manager</h1>
         <button
           type="button"
-          onClick={onLogout}
+          onClick={() => {
+            localStorage.removeItem("token");
+            window.location.reload();
+          }}
           className="text-sm bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1.5 rounded-md"
         >
           Logout

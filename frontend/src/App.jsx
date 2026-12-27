@@ -1,37 +1,39 @@
-import { useState } from "react";
-import Login from "./pages/Login";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Register from "./pages/Register";
-import TaskManager from "./components/TaskManager";
+import Login from "./pages/Login";
+import TaskManager from "./pages/TaskManager";
 
-function App() {
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
-  const [showRegister, setShowRegister] = useState(false);
+const hasToken = () => {
+  const raw = localStorage.getItem("token");
+  if (!raw) return false;
+  const trimmed = raw.trim();
+  return trimmed.length > 0 && trimmed !== "null" && trimmed !== "undefined";
+};
 
-  const handleAuthSuccess = (newToken) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
-  };
+const App = () => {
+  const authed = hasToken();
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    setToken(null);
-  };
-
-  if (token) {
-    return <TaskManager onLogout={handleLogout} />;
-  }
-
-  return showRegister ? (
-    <Register
-      onAuthSuccess={handleAuthSuccess}
-      switchToLogin={() => setShowRegister(false)}
-    />
-  ) : (
-    <Login
-      onAuthSuccess={handleAuthSuccess}
-      switchToRegister={() => setShowRegister(true)}
-    />
+  return (
+    <div className="max-w-5xl mx-auto">
+      <Routes>
+        <Route
+          path="/"
+          element={
+            authed ? <TaskManager /> : <Navigate to="/register" replace />
+          }
+        />
+        <Route
+          path="/register"
+          element={authed ? <Navigate to="/" replace /> : <Register />}
+        />
+        <Route
+          path="/login"
+          element={authed ? <Navigate to="/" replace /> : <Login />}
+        />
+      </Routes>
+    </div>
   );
-}
+};
 
 export default App;
